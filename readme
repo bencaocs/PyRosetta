@@ -1,0 +1,54 @@
+Install PyRosetta
+
+```
+conda create -n PyRosetta  python==3.10
+conda activate PyRosetta
+pip install pyrosetta-installer
+python -c 'import pyrosetta_installer; pyrosetta_installer.install_pyrosetta()'
+```
+
+```
+Python
+```
+from rosetta import * 
+from pyrosetta import * 
+init()
+p=pose_from_sequence("ACDEFGHIKLMNPQRSTVWY")
+print (p)
+
+PDB file name: ACDEFGHI
+Total residues:20
+Sequence: ACDEFGHIKLMNPQRSTVWY
+Fold tree:
+FOLD_TREE  EDGE 1 20 -1
+
+print (p.residue(4))
+
+Residue 4: GLU (GLU, E):
+Base: GLU
+ Properties: POLYMER PROTEIN CANONICAL_AA SC_ORBITALS POLAR CHARGED NEGATIVE_CHARGE METALBINDING ALPHA_AA L_AA
+ Variant types:
+ Main-chain atoms:  N    CA   C
+ Backbone atoms:    N    CA   C    O    H    HA
+ Side-chain atoms:  CB   CG   CD   OE1  OE2 1HB  2HB  1HG  2HG
+Atom Coordinates:
+   N  : 9.53449, 5.35894, 5.86727e-16
+   CA : 10.1896, 6.66148, -2.44225e-17
+   C  : 11.7058, 6.51548, 9.3584e-16
+   O  : 12.2319, 5.40254, 2.76825e-07
+   CB : 9.74645, 7.48145, 1.21373
+   CG : 8.75059, 6.7733, 2.12125
+   CD : 8.39724, 5.39412, 1.63846
+   OE1: 8.91075, 4.9912, 0.622485
+   OE2: 7.61256, 4.74245, 2.28668
+   H  : 10.1015, 4.5231, 1.53279e-15
+   HA : 9.89999, 7.19446, -0.906235
+  1HB : 10.6181, 7.74355, 1.81372
+  2HB : 9.28915, 8.41188, 0.876963
+  1HG : 9.17642, 6.69754, 3.12143
+  2HG : 7.84419, 7.37357, 2.1867
+
+
+Install pymol
+
+conda install -c conda-forge -c schrodinger pymol-bundle
